@@ -1,46 +1,75 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <locale.h>
 #include <math.h>
-double Q(double x);
-int check_control(double q);
+#define N 70
+
+double read_x(void);
+double calculate_q(double x);
+int check_state(double q);
+void find_min_max(const double q[], int a, int b, double* min, double* max, int* i_min, int* i_max);
 int main() {
-    setlocale(LC_ALL, "RUS");
+    double q[N];
     double x;
-    double q_val;
+    double min, max;
+    int i_min, i_max;
     int status;
-    printf("Введите X: ");
-    scanf("%lf", &x);
-    q_val = Q(x);
-    printf("Q(%.4lf) = %.4lf\n", x, q_val);
-    status = check_control(q_val);
-    if (status == 1) {
-        printf("Состояние: Норма\n");
+    int i;
+    setlocale(LC_ALL, "Russian");
+    printf("Программа мониторинга расхода сырья в реакторе.\n");
+    printf("Вычисляет показатель Q(X) и определяет состояние процесса.\n");
+    printf("Допустимый диапазон Q: [39.00; 61.00]\n\n");
+    for (i = 0; i < N; i++) {
+        printf("Измерение %d из %d\n", i + 1, N);
+        x = read_x();
+        q[i] = calculate_q(x);
+        printf("Q(%.4lf) = %.4lf\n", x, q[i]);
+        status = check_state(q[i]);
+        if (status == 1) {
+            printf("Состояние: Норма\n\n");
+        }
+        else {
+            printf("Состояние: Отклонение\n\n");
+        }
     }
-    else {
-        printf("Состояние: Отклонение\n");
-    }
+    find_min_max(q, 15, 32, &min, &max, &i_min, &i_max);
     return 0;
 }
-double Q(double x) {
-    if (x < 28) {
-        return pow(x - 28, 2) / 3 + 10;
+double read_x(void) {
+    double x;
+    int c;
+    printf("Введите X: ");
+    while (scanf("%lf", &x) != 1) {
+        while ((c = getchar()) != '\n' && c != EOF);
+        printf("Ошибка, нужно число. Введите X: ");
     }
-    else if (x >= 28 && x <= 45) {
+    return x;
+}
+double calculate_q(double x) {
+    if (x < 28) {
+        return (x - 28) * (x - 28) / 3 + 10;
+    }
+    else if (x <= 45) {
         return 3 * (x - 36.5) + 50;
     }
     else {
         return 2 * sqrt(x - 45 + 1) + 60;
     }
 }
-int check_control(double q) {
+int check_state(double q) {
     double Q0 = 50.00;
     double dQ = 11.0;
-    printf("Допустимый диапазон: [%.2lf; %.2lf]\n", Q0 - dQ, Q0 + dQ);
     if (fabs(q - Q0) > dQ) {
         return 0;
     }
     else {
         return 1;
     }
+}
+void find_min_max(const double q[], int a, int b, double* min, double* max, int* i_min, int* i_max) {
+    *min = q[a];
+    *max = q[a];
+    *i_min = a;
+    *i_max = a;
+    (void)b;
 }
