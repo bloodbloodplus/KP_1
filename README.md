@@ -61,11 +61,13 @@ $$
 
 ### Блок-схема 
 
-![Схема 1](<img width="555" height="555" alt="1" src="https://github.com/user-attachments/assets/08640b64-a04a-4e7a-b936-a69757b2ddd8" />)
+<img width="555" height="555" alt="1" src="https://github.com/user-attachments/assets/5471c697-8247-4109-b066-1275fe866965" />
+
+
 
 ### Блок-схема 
 
-![Схема 2](<img width="555" height="555" alt="2" src="https://github.com/user-attachments/assets/03033a24-60ae-4102-8911-13b40af2902d" />)
+<img width="555" height="555" alt="2" src="https://github.com/user-attachments/assets/4e82bb13-609b-4ec5-bcd5-ee836c577e20" />
 
 ## Тестирование
 
